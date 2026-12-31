@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Контакт в Enigma</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+         background: #0e0e0e; color: #fff; font: 16px/1.45 system-ui, sans-serif; }
+  main { max-width: 340px; padding: 24px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 8px; overflow-wrap: anywhere; }
+  p { color: #a7a7b0; margin: 0 0 20px; }
+  a.button { display: block; padding: 14px; border-radius: 14px; background: #7b5cff;
+             color: #fff; text-decoration: none; font-weight: 600; }
+  a.plain { color: #9ccbff; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="name">Контакт в Enigma</h1>
+  <p id="info">Ссылка неполная. Попросите отправить её ещё раз.</p>
+  <a id="open" class="button" href="#" hidden>Открыть в Enigma</a>
+  <p style="margin-top:24px">Нет приложения?
+    <a class="plain" href="https://t.me/EnigmaMessenger">Скачать из канала</a></p>
+</main>
+<script>
+  const data = new URLSearchParams(location.hash.slice(1));
+  const id = data.get('id') || '';
+  if (id.startsWith('GWP-') && data.get('x') && data.get('e') && data.get('s')) {
+    const query = data.toString();
+    const android = /Android/i.test(navigator.userAgent);
+    const open = document.getElementById('open');
+    open.href = android
+      ? 'intent://contact?' + query +
+        '#Intent;scheme=emg;package=com.finexstudio.enigmamessenger;end'
+      : 'emg://contact?' + query;
+    open.hidden = false;
+    document.getElementById('name').textContent = data.get('name') || id;
+    document.getElementById('info').textContent =
+      'Нажмите кнопку, затем отправьте заявку в приложении.';
+  }
+</script>
+</body>
+</html>
